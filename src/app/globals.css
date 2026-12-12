@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Future Glass House brand palette */
+@theme {
+  --color-avalanche: #d4eef8; /* page background */
+  --color-sunbeam: #f3eed8; /* footer */
+  --color-pine: #152026; /* text */
+  --color-windstorm: #6a97c0; /* accent / hover */
+  --color-ice: #b3d5f1; /* light buttons / accents */
+  --color-ocean: #1b3d59; /* primary buttons / dark sections */
+  --color-cyan: #04b3dd; /* logo accent, used sparingly */
+  --color-mist: #edf6fa; /* soft section background, between white and Avalanche */
+  --color-frost: #e5eef9; /* soft section background, a pale tint of Melting Ice */
+}
+
+/* Fonts come from next/font variables set on <body>, so they must be inlined */
+@theme inline {
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bricolage);
+}
+
+/* every heading uses the display face */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-bricolage);
+    letter-spacing: -0.02em;
+  }
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-pine);
+}
+
+::selection {
+  background: var(--color-ocean);
+  color: var(--color-ice);
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
