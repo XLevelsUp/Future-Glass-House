@@ -62,13 +62,15 @@ export default function Footer() {
           </FooterCol>
 
           <FooterCol title="Visit us" className="lg:col-span-3">
-            <li className="flex gap-3">
-              <MapPin size={18} className="mt-0.5 shrink-0 text-windstorm" />
-              <address className="not-italic">
-                {siteConfig.address.line1}
-                <br />
-                {siteConfig.address.line2}
-              </address>
+            <li>
+              <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-ocean">
+                <MapPin size={18} className="mt-0.5 shrink-0 text-windstorm" />
+                <address className="not-italic">
+                  {siteConfig.address.line1}
+                  <br />
+                  {siteConfig.address.line2}
+                </address>
+              </a>
             </li>
             <li>
               <a href={`tel:${siteConfig.phoneE164}`} className="flex gap-3 hover:text-ocean">

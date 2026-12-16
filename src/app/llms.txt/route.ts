@@ -17,6 +17,7 @@ export function GET() {
     "",
     `- Phone: ${siteConfig.phone}`,
     `- Address: ${fullAddress}, ${siteConfig.region}, India`,
+    `- Google Maps: ${siteConfig.mapsUrl}`,
     `- Website: ${url}`,
     `- WhatsApp (quotes & enquiries): https://wa.me/${siteConfig.whatsapp}`,
     "",

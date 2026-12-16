@@ -11,8 +11,14 @@ import { external, whatsappLink, whatsappMessages } from "@/lib/whatsapp";
 const quoteTopics = [...services.map((s) => s.title), "Toughened Glass", "Specialty Glass"];
 
 export default function Contact() {
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress)}`;
+  // Embedded map: exact pin when coordinates are set, otherwise an address search.
+  const { geo } = siteConfig;
+  const mapQuery = geo ? `${geo.lat},${geo.lng}` : encodeURIComponent(fullAddress);
+  const mapSrc = `https://www.google.com/maps?q=${mapQuery}&z=17&output=embed`;
+  // Turn-by-turn directions to the exact pin (falls back to the listing if no coordinates).
+  const directions = geo
+    ? `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lng}`
+    : siteConfig.mapsUrl;
 
   return (
     <Section id="contact" className="bg-mist">
@@ -71,15 +77,27 @@ export default function Contact() {
             </Reveal>
 
             <Reveal delay={0.1} className="sm:col-span-2 lg:col-span-1">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-pine/10">
+              {/* The whole map is a link: one click/tap opens the business in Google Maps
+                  (the app on phones). The embed itself is a non-interactive preview. */}
+              <a
+                href={siteConfig.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Future Glass House in Google Maps"
+                className="group relative block aspect-[16/10] overflow-hidden rounded-3xl border border-pine/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean"
+              >
                 <iframe
                   title="Future Glass House location on Google Maps"
                   src={mapSrc}
-                  className="absolute inset-0 h-full w-full"
+                  tabIndex={-1}
+                  className="pointer-events-none absolute inset-0 h-full w-full"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-              </div>
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ocean shadow-md transition-colors group-hover:bg-ocean group-hover:text-white">
+                  <MapPin size={16} /> Open in Google Maps <ArrowUpRight size={14} />
+                </span>
+              </a>
             </Reveal>
           </div>
 

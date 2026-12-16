@@ -27,6 +27,17 @@ export const siteConfig = {
     line1: "No.13/2, Ground Floor, Ramana Garden",
     line2: "Puliyur, Karur – 639114",
   },
+  /**
+   * The business's Google Maps listing, by its permanent Google ID (CID).
+   * Uses google.com directly — the maps.app.goo.gl short link is blocked on some networks.
+   */
+  mapsUrl: "https://maps.google.com/?cid=1144026781886292761",
+  /**
+   * Exact pin coordinates for the embedded map (the embed can't read a short link).
+   * Taken from the full Google Maps URL ("!3d<lat>!4d<lng>"). If removed, the map
+   * falls back to searching the address.
+   */
+  geo: { lat: 10.941997, lng: 78.1303284 } as { lat: number; lng: number } | undefined,
 };
 
 export const fullAddress = `${siteConfig.address.line1}, ${siteConfig.address.line2}`;

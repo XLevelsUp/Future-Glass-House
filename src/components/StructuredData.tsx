@@ -29,6 +29,10 @@ export default function StructuredData() {
       postalCode: siteConfig.postalCode,
       addressCountry: siteConfig.country,
     },
+    hasMap: siteConfig.mapsUrl,
+    ...(siteConfig.geo && {
+      geo: { "@type": "GeoCoordinates", latitude: siteConfig.geo.lat, longitude: siteConfig.geo.lng },
+    }),
     areaServed: { "@type": "City", name: "Karur" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
